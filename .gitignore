@@ -1,0 +1,13 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+# Models and large binaries - never commit (GitHub limit is 100 MB)
+models/
+*.gguf
+*.bin
+*.safetensors
+# llama.cpp lives in its own fork, not in this repo
+llama.cpp/
+# Large raw traces (commit summaries instead)
+logs/raw/
