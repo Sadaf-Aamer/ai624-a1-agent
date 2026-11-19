@@ -8,3 +8,4 @@
 - 2026-11-19 21:28 | Tailscale on Pi: tailnet IP 100.114.245.116, key expiry disabled
 - 2026-11-19 21:38 | Tailscale verified: ssh from laptop via tailnet (SSH_CLIENT 100.110.217.96 -> a1pi 100.114.245.116)# on the Pi
 - 2026-11-19 22:33 | Phase 2 complete: venv (Python 3.13, pip 26.3, piwheels), VS Code Remote-SSH over Tailscale
+- 2026-11-19 23:24 | Phase 3A done: baseline build real 11m28s (user 40m54s, ~3.6x parallel), commit 9a080f44b
