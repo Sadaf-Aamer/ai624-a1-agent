@@ -9,3 +9,5 @@
 - 2026-11-19 21:38 | Tailscale verified: ssh from laptop via tailnet (SSH_CLIENT 100.110.217.96 -> a1pi 100.114.245.116)# on the Pi
 - 2026-11-19 22:33 | Phase 2 complete: venv (Python 3.13, pip 26.3, piwheels), VS Code Remote-SSH over Tailscale
 - 2026-11-19 23:24 | Phase 3A done: baseline build real 11m28s (user 40m54s, ~3.6x parallel), commit 9a080f44b
+- 2026-11-23 18:51 | Model on Pi: ~/models/Qwen3-1.7B-BF16.gguf, sha256 7b147f8d...a74f matches laptop (HF rev 70d244cc, fork 9a080f44b)
+- 2026-11-23 19:24 | Smoke test BF16: pp 1.46 t/s, tg 1.15 t/s (server + llama-bench agree), 2.40 GHz, peak 68.1C, throttled 0x0, RSS 4.31 GiB @4k
