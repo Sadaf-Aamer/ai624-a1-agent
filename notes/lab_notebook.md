@@ -11,3 +11,7 @@
 - 2026-11-19 23:24 | Phase 3A done: baseline build real 11m28s (user 40m54s, ~3.6x parallel), commit 9a080f44b
 - 2026-11-23 18:51 | Model on Pi: ~/models/Qwen3-1.7B-BF16.gguf, sha256 7b147f8d...a74f matches laptop (HF rev 70d244cc, fork 9a080f44b)
 - 2026-11-23 19:24 | Smoke test BF16: pp 1.46 t/s, tg 1.15 t/s (server + llama-bench agree), 2.40 GHz, peak 68.1C, throttled 0x0, RSS 4.31 GiB @4k
+- 2026-11-23 19:35 | linux-perf install upgraded kernel 6.18.50 -> 6.18.60; smoke test (1.46/1.15 t/s) was on 6.18.50; rebooting before official baseline
+- 2026-11-23 19:57 | Kernel now 6.18.60+rpt-rpi-2712. SD cold read of BF16 GGUF: 4.07 GB in 42.7 s = 95.3 MB/s (vs 4.1 s warm load from page cache)
+- 2026-11-23 20:04 | Kernel 6.18.60+rpt-rpi-2712 held (apt-mark hold) for the rest of the project
+- 2026-11-23 20:18 | perf (pp32, BF16): 99.42% in ggml_vec_dot_bf16; all else <0.1%. Confirms BF16 compute bottleneck on A76 (no BF16 ISA)
