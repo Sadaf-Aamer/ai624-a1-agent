@@ -159,6 +159,9 @@ def main() -> None:
     p = argparse.ArgumentParser(description="Run A1 agent sessions on BFCL tasks.")
     p.add_argument("--server", default="http://127.0.0.1:8080")
     p.add_argument("--tasks", default="all", help="'all' or comma-separated task ids")
+    p.add_argument("--suite", default="bfcl", choices=["bfcl", "custom", "all"],
+                   help="bfcl = 33 BFCL tasks, custom = our long tasks, all = both")
+    p.add_argument("--split", default="all", choices=["all", "test", "dev"], help="held-out split filter")
     p.add_argument("--limit", type=int, default=0, help="run at most N tasks (0 = no limit)")
     p.add_argument("--cache-prompt", action="store_true", help="let llama-server reuse the prompt prefix (NOT baseline)")
     p.add_argument("--thinking", action="store_true", help="enable Qwen3 thinking mode")
@@ -168,7 +171,7 @@ def main() -> None:
     p.add_argument("--out", default="results")
     a = p.parse_args()
 
-    tasks = load_tasks()
+    tasks = load_tasks(suite=a.suite, split=a.split)
     if a.tasks != "all":
         wanted = set(a.tasks.split(","))
         tasks = [t for t in tasks if t["id"] in wanted]

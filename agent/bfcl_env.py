@@ -93,8 +93,31 @@ def openai_tools(classes: list[str], excluded: list[str] | tuple = ()) -> list[d
 
 
 # ---------------------------------------------------------------- tasks
-def load_tasks(category: str = "multi_turn_long_context",
-               classes: list[str] | None = None) -> list[dict]:
+CUSTOM_TASKS_FILE = Path(__file__).resolve().parent.parent / "tasks" / "custom_long_tasks.jsonl"
+
+
+def task_split(task: dict) -> str:
+    """Held-out split. BFCL tasks: odd task number = test, even = dev. Custom tasks carry their own."""
+    if "split" in task:
+        return task["split"]
+    return "test" if int(task["id"].rsplit("_", 1)[1]) % 2 else "dev"
+
+
+def load_tasks(category: str = "multi_turn_long_context", classes: list[str] | None = None,
+               suite: str = "bfcl", split: str = "all") -> list[dict]:
+    """suite: 'bfcl' (33 BFCL tasks), 'custom' (our long tasks) or 'all'; split: 'all' | 'test' | 'dev'."""
+    tasks = []
+    if suite in ("bfcl", "all"):
+        tasks += _load_bfcl_tasks(category, classes)
+    if suite in ("custom", "all"):
+        with open(CUSTOM_TASKS_FILE, encoding="utf-8") as f:
+            tasks += [json.loads(line) for line in f if line.strip()]
+    if split != "all":
+        tasks = [t for t in tasks if task_split(t) == split]
+    return tasks
+
+
+def _load_bfcl_tasks(category: str, classes: list[str] | None) -> list[dict]:
     """BFCL tasks whose involved classes are all inside the tool subset, with ground truth attached."""
     classes = set(classes or TOOL_SUBSET)
     data_dir = bfcl_root() / "bfcl_eval" / "data"
