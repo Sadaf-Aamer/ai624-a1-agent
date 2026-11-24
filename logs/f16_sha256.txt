@@ -1,0 +1,1 @@
+3b73805daf88995cf8f27c1aa7577f8e3dc5f10fee993163d1a86a5e49c3a2a5  /home/group10/models/Qwen3-1.7B-F16.gguf
