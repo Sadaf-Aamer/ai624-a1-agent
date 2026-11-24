@@ -15,3 +15,6 @@
 - 2026-11-23 19:57 | Kernel now 6.18.60+rpt-rpi-2712. SD cold read of BF16 GGUF: 4.07 GB in 42.7 s = 95.3 MB/s (vs 4.1 s warm load from page cache)
 - 2026-11-23 20:04 | Kernel 6.18.60+rpt-rpi-2712 held (apt-mark hold) for the rest of the project
 - 2026-11-23 20:18 | perf (pp32, BF16): 99.42% in ggml_vec_dot_bf16; all else <0.1%. Confirms BF16 compute bottleneck on A76 (no BF16 ISA)
+- 2026-11-23 21:40 | M1 agent v1 committed (branch m1-agent); oracle self-test 33/33 on laptop
+- 2026-11-24 04:48 | Change 1: BF16 -> F16 weights (llama-quantize on Pi, sha256 3b73805d...a2a5). Hypothesis: native FP16 SIMD on A76 removes BF16 software-conversion bottleneck
+- 2026-11-25 04:18 | Added SSH key for Mubashar
