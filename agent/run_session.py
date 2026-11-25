@@ -134,7 +134,21 @@ def run_session(task: dict, client, *, long_context: bool = True, log_path: Path
         "total_reasoning_chars": sum(s.get("reasoning_chars") or 0 for s in steps),
         "session_wall_s": round(time.perf_counter() - t_session, 2),
     }
+    summary.update(_per_turn_fields(task, steps))  # v4: scoring only, the session above is unchanged
     return summary
+
+
+def _per_turn_fields(task: dict, steps: list[dict]) -> dict:
+    """Free-running per-turn accuracy + call diagnostics (see agent/per_turn.py)."""
+    from agent.per_turn import call_diagnostics, decoded_from_steps, score_turns
+    try:
+        decoded, completed, _ = decoded_from_steps(steps, len(task["question"]))
+        res = score_turns(task, decoded, completed=completed)
+    except Exception as exc:  # never lose a (slow) session because of scoring
+        return {"per_turn_error": str(exc)[:300]}
+    keep = ("scorer", "turns_scored", "turns_passed", "turn_accuracy", "turns_before_first_failure",
+            "turns_not_reached", "per_turn")
+    return {**{k: res[k] for k in keep}, **call_diagnostics(decoded)}
 
 
 def _assistant(msg: dict, reasoning: str, tool_calls: list | None = None) -> dict:
@@ -232,6 +246,9 @@ def main() -> None:
               f"{summary['error_type'] or ''}")
     done = [json.loads(l) for l in open(out_dir / "sessions.jsonl", encoding="utf-8")]
     print(f"session success: {sum(s['success'] for s in done)}/{len(done)}")
+    scored = sum(s.get("turns_scored", 0) for s in done)
+    if scored:
+        print(f"per-turn accuracy (free-running): {sum(s.get('turns_passed', 0) for s in done)}/{scored}")
 
 
 if __name__ == "__main__":

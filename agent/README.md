@@ -46,3 +46,34 @@ The agent refuses to run on an unpatched BFCL (set A1_ALLOW_UNPATCHED=1 only to 
 - `--suite custom`: 6 custom long tasks (`tasks/custom_long_tasks.jsonl`, built by `tasks/build_custom_tasks.py`), 9 turns each,
   long via repeated mid-sized tools (watchlist, order details, sector lists), no get_stock_info. c01, c02, c04 need a detail
   from turn 0 in the last turn (early-detail). Split: test = c01, c02, c05; dev = c03, c04, c06.
+
+## v4: per-turn accuracy (call accuracy, spec Task 3)
+
+v4 adds scoring only. The session loop (prompt, tools, sampling, thinking, max_tokens) is
+byte-for-byte the v3 loop, so v3 runs stay valid baseline data and are simply rescored.
+
+| Metric | Meaning | Where |
+|---|---|---|
+| session success | BFCL `multi_turn_checker`, whole task | `sessions.jsonl: success` |
+| call validity | well-formed call to an existing tool, schema-valid args | `sessions.jsonl: call_validity` |
+| per-turn accuracy, free-running | each turn of the normal run scored with BFCL's per-turn state + response checks, not stopping at the first failure | `sessions.jsonl` (v4) or `python -m agent.per_turn --run <dir>` |
+| turns before first failure | how far a session got before its first wrong turn | same |
+| per-turn accuracy, teacher-forced | correct history given, each turn scored alone (host only) | `python -m agent.teacher_forced ...` |
+
+Rescore any finished run (v3 or v4, no model needed):
+
+    python -m agent.per_turn --run results/<run_name>     # writes per_turn.jsonl + per_turn_summary.json
+
+Teacher-forced (Kaggle/laptop; each turn re-prefills the full ground-truth history):
+
+    python -m agent.teacher_forced --server http://127.0.0.1:8080 --suite all --split test --run-name tf_<model>
+
+Turns cut off by `--max-model-calls` are reported as `not_reached` and left out of the accuracy.
+Diagnostics for the TA questions are counted per session: `placeholder_calls` (arguments like
+`'<symbol>'`), `multi_call_steps` (several calls in one step; the ground truth itself has 21).
+
+Self-tests (all must pass before using results):
+
+    python -m agent.run_session --oracle --suite all --run-name oracle_v4    # 39/39 sessions, 191/191 turns
+    python -m agent.teacher_forced --oracle --suite all --run-name tf_oracle # 191/191 turns
+    python -m tests.test_per_turn   # 234 corrupted replays: per-turn agrees with BFCL's checker
