@@ -25,8 +25,19 @@ Agent loop for BFCL multi-turn tasks against llama-server. Standard library only
 - `steps.jsonl`   - one line per model call: new/cached prompt tokens, prefill/decode ms, tool time, call validity
 - `sessions.jsonl`- one line per task: success (official BFCL checker), validity, totals, time to first call
 
+## Before first use on any machine
+    python scripts/patch_bfcl.py     # TA-prescribed cap on BFCL long-context filler (idempotent)
+The agent refuses to run on an unpatched BFCL (set A1_ALLOW_UNPATCHED=1 only to reproduce old numbers).
+
 ## Design choices (record in report)
-- Baseline client: `cache_prompt=false` (every call re-processes the full history), all 30 schemas in the system prompt via the chat template, no grammar, temperature 0, thinking OFF, max 512 new tokens, max 20 steps per turn (BFCL's limit).
+- Baseline client (per TA guidance, Nov 25): `cache_prompt=false` (every call re-processes the full history), all 30 schemas
+  in the system prompt via the chat template, no grammar, **thinking ON** (chat-template default) with Qwen3's recommended
+  sampling (temperature 0.6, top_p 0.95, top_k 20, min_p 0), fixed seed 1234, max 2048 new tokens per call,
+  max 20 steps per turn (BFCL's limit). `--thinking off` uses temperature 0.7, top_p 0.8, top_k 20 (ablation only).
+- The model's reasoning is sent back with its assistant turn so the template renders it for the current turn.
+- Each step logs finish_reason (`length` = hit max_tokens) and reasoning length; each run's config.json records the
+  client settings, the agent's git commit and the BFCL filler-patch status.
+- A run name can only be used once (results are never appended to an old run).
 - Call validity = existing tool + JSON-parsable args + required/unknown/type checks against the schema.
 - Session success = BFCL `multi_turn_checker` (backend state + responses must match ground truth after every turn).
 

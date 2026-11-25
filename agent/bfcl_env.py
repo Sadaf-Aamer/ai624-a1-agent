@@ -187,12 +187,36 @@ def parse_call_string(call: str, param_order: list[str] | None = None) -> tuple[
     return node.func.id, args
 
 
+# ---------------------------------------------------------------- TA filler patch check
+_FILLER_CAPS = {"MA_5_EXTENSION": 500, "MA_20_EXTENSION": 500,
+                "WATCH_LIST_EXTENSION": 500, "TRANSACTION_HISTORY_EXTENSION": 100}
+
+
+def bfcl_patch_status() -> dict:
+    """Lengths of the long-context filler lists as actually imported (see scripts/patch_bfcl.py)."""
+    root = bfcl_root()
+    from bfcl_eval.eval_checker.multi_turn_eval.func_source_code import long_context as lc
+    lengths = {k: len(getattr(lc, k)) for k in _FILLER_CAPS}
+    return {"patched": all(lengths[k] <= cap for k, cap in _FILLER_CAPS.items()),
+            "imported_from_bfcl_root": str(Path(lc.__file__).resolve()).startswith(str(root.resolve())),
+            "lengths": lengths}
+
+
+def require_patch() -> None:
+    if os.environ.get("A1_ALLOW_UNPATCHED") == "1":
+        return
+    st = bfcl_patch_status()
+    if not st["patched"] or not st["imported_from_bfcl_root"]:
+        raise RuntimeError(f"BFCL long-context filler is not capped ({st}). Run: python scripts/patch_bfcl.py "
+                           "(or set A1_ALLOW_UNPATCHED=1 to reproduce the old, unpatched numbers)")
+
+
 # ---------------------------------------------------------------- live backends
 class BFCLEnv:
     """Live backend instances for one task. Mirrors BFCL's execution semantics."""
 
     def __init__(self, task: dict, long_context: bool = True):
-        bfcl_root()
+        require_patch()
         import importlib
         self.instances = {}
         self.owner = {}  # method name -> instance

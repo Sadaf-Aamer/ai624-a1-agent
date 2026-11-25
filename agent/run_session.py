@@ -20,14 +20,16 @@ import json
 import time
 from pathlib import Path
 
-from agent.bfcl_env import (BFCLEnv, check_session, load_tasks, openai_tools,
+from agent.bfcl_env import (BFCLEnv, bfcl_patch_status, check_session, load_tasks, openai_tools,
                             parse_call_string, to_call_string)
 from agent.llm_client import LLMError, LlamaServerClient
 
 MAX_STEPS_PER_TURN = 20  # same limit BFCL uses
 
 
-def run_session(task: dict, client, *, long_context: bool = True, log_path: Path | None = None) -> dict:
+def run_session(task: dict, client, *, long_context: bool = True, log_path: Path | None = None,
+                max_model_calls: int = 0) -> dict:
+    """max_model_calls > 0 stops the session early (for very slow configs); it is then reported as truncated."""
     env = BFCLEnv(task, long_context=long_context)
     tools = openai_tools(task["involved_classes"], task.get("excluded_function", []))
     messages: list[dict] = []
@@ -40,6 +42,9 @@ def run_session(task: dict, client, *, long_context: bool = True, log_path: Path
         messages.extend(user_msgs)
         turn_steps: list[list[str]] = []
         for step_idx in range(MAX_STEPS_PER_TURN):
+            if max_model_calls and len(steps) >= max_model_calls:
+                failure = {"error_type": "truncated", "error_message": f"stopped after {max_model_calls} model calls"}
+                break
             rec = {"task_id": task["id"], "turn": turn_idx, "step": step_idx}
             try:
                 resp, wall_s = client.chat(messages, tools)
@@ -48,8 +53,10 @@ def run_session(task: dict, client, *, long_context: bool = True, log_path: Path
                 rec.update(finish="error", error=str(exc))
                 steps.append(rec)
                 break
-            msg = resp["choices"][0]["message"]
+            choice = resp["choices"][0]
+            msg = choice["message"]
             tm = resp.get("timings", {})
+            reasoning = msg.get("reasoning_content") or ""
             rec.update(
                 wall_s=round(wall_s, 3),
                 prompt_new_tokens=tm.get("prompt_n"),            # tokens (re)processed this call
@@ -58,17 +65,19 @@ def run_session(task: dict, client, *, long_context: bool = True, log_path: Path
                 prefill_ms=tm.get("prompt_ms"),
                 decode_tokens=tm.get("predicted_n"),
                 decode_ms=tm.get("predicted_ms"),
+                finish_reason=choice.get("finish_reason"),          # "length" = hit max_tokens
+                reasoning_chars=len(reasoning),
+                content_chars=len(msg.get("content") or ""),
             )
             tool_calls = msg.get("tool_calls") or []
             if not tool_calls:  # text answer -> this user turn is finished
-                messages.append({"role": "assistant", "content": msg.get("content") or ""})
+                messages.append(_assistant(msg, reasoning))
                 rec.update(finish="text", n_calls=0, n_valid=0, tool_s=0.0)
                 steps.append(rec)
                 _append(log_path, rec)
                 break
 
-            messages.append({"role": "assistant", "content": msg.get("content") or "",
-                             "tool_calls": tool_calls})
+            messages.append(_assistant(msg, reasoning, tool_calls))
             step_calls, n_valid, tool_s, problems = [], 0, 0.0, []
             for tc in tool_calls:
                 name = tc.get("function", {}).get("name", "")
@@ -96,12 +105,12 @@ def run_session(task: dict, client, *, long_context: bool = True, log_path: Path
         else:
             failure = failure or {"error_type": "step_limit", "error_message": f"turn {turn_idx} hit {MAX_STEPS_PER_TURN} steps"}
         decoded.append(turn_steps)
-        if failure and failure["error_type"] == "llm_error":
+        if failure and failure["error_type"] in ("llm_error", "truncated"):
             break
 
     while len(decoded) < len(task["question"]):  # turns never reached count as empty
         decoded.append([])
-    verdict = failure if failure and failure["error_type"] == "llm_error" else check_session(task, decoded)
+    verdict = failure if failure and failure["error_type"] in ("llm_error", "truncated") else check_session(task, decoded)
     n_calls = sum(s.get("n_calls", 0) for s in steps)
     n_valid = sum(s.get("n_valid", 0) for s in steps)
     summary = {
@@ -121,9 +130,31 @@ def run_session(task: dict, client, *, long_context: bool = True, log_path: Path
         "total_decode_s": round(sum(s.get("decode_ms") or 0 for s in steps) / 1000, 2),
         "total_tool_s": round(sum(s.get("tool_s") or 0 for s in steps), 3),
         "time_to_first_call_s": steps[0].get("wall_s") if steps else None,
+        "hit_max_tokens": sum(1 for s in steps if s.get("finish_reason") == "length"),
+        "total_reasoning_chars": sum(s.get("reasoning_chars") or 0 for s in steps),
         "session_wall_s": round(time.perf_counter() - t_session, 2),
     }
     return summary
+
+
+def _assistant(msg: dict, reasoning: str, tool_calls: list | None = None) -> dict:
+    """Assistant turn as sent back to the server; reasoning is kept so the chat template can
+    render it for the current turn (Qwen3's template drops it for earlier turns by itself)."""
+    out = {"role": "assistant", "content": msg.get("content") or ""}
+    if reasoning:
+        out["reasoning_content"] = reasoning
+    if tool_calls:
+        out["tool_calls"] = tool_calls
+    return out
+
+
+def _git_commit() -> str | None:
+    try:
+        import subprocess
+        return subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True,
+                              cwd=Path(__file__).resolve().parent, timeout=5).stdout.strip() or None
+    except Exception:
+        return None
 
 
 def _append(path: Path | None, record: dict) -> None:
@@ -164,8 +195,10 @@ def main() -> None:
     p.add_argument("--split", default="all", choices=["all", "test", "dev"], help="held-out split filter")
     p.add_argument("--limit", type=int, default=0, help="run at most N tasks (0 = no limit)")
     p.add_argument("--cache-prompt", action="store_true", help="let llama-server reuse the prompt prefix (NOT baseline)")
-    p.add_argument("--thinking", action="store_true", help="enable Qwen3 thinking mode")
-    p.add_argument("--max-tokens", type=int, default=512)
+    p.add_argument("--thinking", default="on", choices=["on", "off"],
+                   help="Qwen3 thinking mode (on = baseline, per TA guidance; off = ablation)")
+    p.add_argument("--max-tokens", type=int, default=2048, help="cap on generated tokens per model call")
+    p.add_argument("--max-model-calls", type=int, default=0, help="stop each session after N model calls (0 = no limit)")
     p.add_argument("--oracle", action="store_true", help="replay ground truth instead of calling a model")
     p.add_argument("--run-name", default=time.strftime("run_%Y%m%d_%H%M%S"))
     p.add_argument("--out", default="results")
@@ -178,16 +211,21 @@ def main() -> None:
     if a.limit:
         tasks = tasks[: a.limit]
     out_dir = Path(a.out) / a.run_name
+    if (out_dir / "sessions.jsonl").exists():
+        raise SystemExit(f"'{out_dir}' already has results; choose a new --run-name (results are never mixed)")
     out_dir.mkdir(parents=True, exist_ok=True)
     client = None if a.oracle else LlamaServerClient(
-        a.server, cache_prompt=a.cache_prompt, enable_thinking=a.thinking, max_tokens=a.max_tokens)
+        a.server, cache_prompt=a.cache_prompt, enable_thinking=(a.thinking == "on"), max_tokens=a.max_tokens)
     (out_dir / "config.json").write_text(json.dumps({
         "run_name": a.run_name, "server": a.server, "oracle": a.oracle,
-        "client": client.config() if client else None, "n_tasks": len(tasks)}, indent=2))
+        "client": client.config() if client else None, "n_tasks": len(tasks),
+        "suite": a.suite, "split": a.split, "max_model_calls": a.max_model_calls,
+        "agent_git_commit": _git_commit(), "bfcl_filler_patch": bfcl_patch_status()}, indent=2))
 
     print(f"{len(tasks)} task(s) -> {out_dir}")
     for task in tasks:
-        summary = run_session(task, client or OracleClient(task), log_path=out_dir / "steps.jsonl")
+        summary = run_session(task, client or OracleClient(task), log_path=out_dir / "steps.jsonl",
+                              max_model_calls=a.max_model_calls)
         _append(out_dir / "sessions.jsonl", summary)
         print(f"{summary['task_id']}: success={summary['success']} calls={summary['tool_calls']} "
               f"validity={summary['call_validity']} wall={summary['session_wall_s']}s "
