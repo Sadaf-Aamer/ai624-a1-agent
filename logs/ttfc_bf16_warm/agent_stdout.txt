@@ -1,0 +1,3 @@
+1 task(s) -> /home/group10/a1-agent/logs/ttfc_bf16_warm/agent
+multi_turn_long_context_111: success=False calls=1 validity=1.0 wall=2291.58s truncated
+session success: 0/1
