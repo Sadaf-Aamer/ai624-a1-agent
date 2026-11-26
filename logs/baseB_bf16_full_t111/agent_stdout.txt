@@ -1,0 +1,4 @@
+1 task(s) -> /home/group10/a1-agent/logs/baseB_bf16_full_t111/agent
+multi_turn_long_context_111: success=False calls=4 validity=1.0 wall=20842.12s multi_turn:empty_turn_model_response
+session success: 0/1
+per-turn accuracy (free-running): 1/4

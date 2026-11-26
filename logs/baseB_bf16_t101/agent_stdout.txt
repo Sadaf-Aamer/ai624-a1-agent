@@ -1,0 +1,3 @@
+1 task(s) -> /home/group10/a1-agent/logs/baseB_bf16_t101/agent
+multi_turn_long_context_101: success=False calls=1 validity=1.0 wall=13711.03s truncated
+session success: 0/1

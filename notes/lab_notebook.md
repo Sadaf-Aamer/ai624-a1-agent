@@ -18,3 +18,5 @@
 - 2026-11-23 21:40 | M1 agent v1 committed (branch m1-agent); oracle self-test 33/33 on laptop
 - 2026-11-24 04:48 | Change 1: BF16 -> F16 weights (llama-quantize on Pi, sha256 3b73805d...a2a5). Hypothesis: native FP16 SIMD on A76 removes BF16 software-conversion bottleneck
 - 2026-11-25 04:18 | Added SSH key for Mubashar
+- 2026-11-25 05:48 | Baseline B cold start: llama-server BF16 load 52.99 s after drop_caches (SD read alone 42.7 s; warm load 4.1 s)
+- 2026-11-25 16:44 | baseB_f16: t111 collapsed (decode 0.10 t/s) from ~15:26 - llama-server host prompt cache (--cache-ram, default 8192 MiB) exhausted RAM: zram swap full, weights re-read from SD at ~40 MB/s, CPU 1.6 GHz/~2 W, iowait ~85%. After stopping server: used 4.7->0.26 GiB. t101 F16 PASS, timings clean (decode steady 0.82-0.87 t/s at 11-13k). No prefix reuse ever happened (cached tokens 0). Fix: --cache-ram 0 in run_baseB.sh + peak RSS (VmHWM) logging. Re-running 111,149 as baseB_f16_r2.

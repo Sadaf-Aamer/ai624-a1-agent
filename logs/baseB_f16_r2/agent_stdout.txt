@@ -1,0 +1,4 @@
+2 task(s) -> /home/group10/a1-agent/logs/baseB_f16_r2/agent
+multi_turn_long_context_111: success=False calls=4 validity=1.0 wall=5101.87s multi_turn:execution_response_mismatch
+multi_turn_long_context_149: success=False calls=6 validity=1.0 wall=9071.54s multi_turn:instance_state_mismatch
+session success: 0/2
