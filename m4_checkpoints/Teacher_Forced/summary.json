@@ -1,0 +1,10 @@
+{
+  "mode": "teacher_forced",
+  "scorer": "per_turn_v1",
+  "turns_scored": 85,
+  "turns_passed": 65,
+  "turn_accuracy": 0.7647,
+  "turns_errored": 18,
+  "placeholder_calls": 1,
+  "multi_call_steps": 12
+}

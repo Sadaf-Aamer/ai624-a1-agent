@@ -1,0 +1,14 @@
+{
+  "scorer": "per_turn_v1",
+  "sessions": 21,
+  "session_success": 1,
+  "turns_scored": 75,
+  "turns_passed": 45,
+  "turn_accuracy_micro": 0.6,
+  "turn_accuracy_macro": 0.62,
+  "mean_turns_before_first_failure": 1.76,
+  "turns_not_reached": 28,
+  "placeholder_calls": 2,
+  "multi_call_steps": 9,
+  "steps_with_calls": 83
+}
