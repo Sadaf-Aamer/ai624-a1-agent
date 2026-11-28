@@ -1,0 +1,5 @@
+2 task(s) -> /home/group10/a1-agent/logs/baseB_bf16_full_t149_t101/agent
+multi_turn_long_context_101: success=True calls=3 validity=1.0 wall=52648.77s 
+multi_turn_long_context_149: success=False calls=6 validity=1.0 wall=38641.68s multi_turn:instance_state_mismatch
+session success: 1/2
+per-turn accuracy (free-running): 3/8
