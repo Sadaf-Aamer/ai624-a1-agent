@@ -1,0 +1,4 @@
+    TID PSR %CPU COMMAND
+  32143   1 99.8 llama-bench
+  32145   2 99.8 llama-bench
+  32146   3 99.9 llama-bench
