@@ -151,11 +151,14 @@ def _per_turn_fields(task: dict, steps: list[dict]) -> dict:
     return {**{k: res[k] for k in keep}, **call_diagnostics(decoded)}
 
 
+HISTORY_REASONING = "keep"  # set from --history-reasoning (Change 3b)
+
+
 def _assistant(msg: dict, reasoning: str, tool_calls: list | None = None) -> dict:
     """Assistant turn as sent back to the server; reasoning is kept so the chat template can
     render it for the current turn (Qwen3's template drops it for earlier turns by itself)."""
     out = {"role": "assistant", "content": msg.get("content") or ""}
-    if reasoning:
+    if reasoning and HISTORY_REASONING == "keep":
         out["reasoning_content"] = reasoning
     if tool_calls:
         out["tool_calls"] = tool_calls
@@ -216,7 +219,11 @@ def main() -> None:
     p.add_argument("--oracle", action="store_true", help="replay ground truth instead of calling a model")
     p.add_argument("--run-name", default=time.strftime("run_%Y%m%d_%H%M%S"))
     p.add_argument("--out", default="results")
+    p.add_argument("--history-reasoning", default="keep", choices=["keep", "drop"],
+                   help="keep: send past reasoning back (baseline); drop: never send it (stable prefix for caching)")
     a = p.parse_args()
+    globals()["HISTORY_REASONING"] = a.history_reasoning
+    print("history_reasoning =", a.history_reasoning, flush=True)
 
     tasks = load_tasks(suite=a.suite, split=a.split)
     if a.tasks != "all":
