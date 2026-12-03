@@ -11,3 +11,4 @@ models/
 llama.cpp/
 # Large raw traces (commit summaries instead)
 logs/raw/
+data/
