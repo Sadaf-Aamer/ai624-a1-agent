@@ -1,0 +1,7 @@
+history_reasoning = keep
+3 task(s) -> /home/group10/a1-agent/logs/ch3a_cache_f16_t101_t111_t149/agent
+multi_turn_long_context_101: success=True calls=3 validity=1.0 wall=6617.3s 
+multi_turn_long_context_111: success=False calls=6 validity=1.0 wall=1543.44s multi_turn:execution_response_mismatch
+multi_turn_long_context_149: success=False calls=6 validity=1.0 wall=3444.26s multi_turn:instance_state_mismatch
+session success: 1/3
+per-turn accuracy (free-running): 6/12
