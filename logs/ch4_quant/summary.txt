@@ -1,0 +1,6 @@
+== Q8_0 ==
+Q8_0 time_s=57 size=2.1G bytes=2165039488
+== Q4_K_M ==
+Q4_K_M time_s=153 size=1.2G bytes=1282439552
+== Q4_0 ==
+Q4_0 time_s=15 size=1.2G bytes=1229453696
