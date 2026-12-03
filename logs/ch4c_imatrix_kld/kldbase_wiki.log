@@ -1,0 +1,12 @@
+0.00.529.349 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.49.068.729 I cmn          init: llama threadpool init, n_threads = 4
+0.49.455.640 I 
+0.49.455.755 I system_info: n_threads = 4 (n_threads_batch = 4) / 4 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | DOTPROD = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.49.456.847 I perplexity: saving all logits to /home/group10/a1-agent/data/ch4c/kld_base_wiki.bin
+0.49.457.404 I perplexity: tokenizing the input ..
+0.50.358.471 I perplexity: tokenization took 901.609 ms
+0.50.358.761 I perplexity: calculating perplexity over 20 chunks, n_ctx=512, batch_size=2048, n_seq=4
+5.29.426.438 I perplexity: 279.02 seconds per pass - ETA 23.25 minutes
+[1]11.4826,[2]15.0880,[3]14.9725,[4]15.5064,[5]15.5025,[6]15.6215,[7]16.0324,[8]16.7345,[9]17.8375,[10]18.3729,[11]18.4924,[12]18.5639,[13]19.1888,[14]18.7740,[15]18.6939,[16]19.0625,[17]18.0014,[18]18.1602,[19]17.9881,[20]17.9954,
+24.36.644.330 I Final estimate: PPL = 17.9954 +/- 0.91862
+

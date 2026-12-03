@@ -1,0 +1,4 @@
+-rw-rw-r-- 1 group10 group10 1282439776 Dec  3 21:05 /home/group10/models/Qwen3-1.7B-Q4_K_M-imat-own.gguf
+-rw-rw-r-- 1 group10 group10 1231813216 Dec  3 21:06 /home/group10/models/Qwen3-1.7B-Q4_0-imat-own.gguf
+-rw-rw-r-- 1 group10 group10 1282439776 Dec  3 21:09 /home/group10/models/Qwen3-1.7B-Q4_K_M-imat-generic.gguf
+-rw-rw-r-- 1 group10 group10 1231813216 Dec  3 21:11 /home/group10/models/Qwen3-1.7B-Q4_0-imat-generic.gguf

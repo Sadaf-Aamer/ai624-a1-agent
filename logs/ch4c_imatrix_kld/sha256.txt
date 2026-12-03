@@ -1,0 +1,4 @@
+4449605a4a7a8c4bbf2f972051853e7ee918c16f7cd8b91b429cc5e994e17057  /home/group10/models/Qwen3-1.7B-Q4_K_M-imat-own.gguf
+5e95bc35306facd6b2c670a1916a456559751aee88de6b3fa08ea63e77efeddb  /home/group10/models/Qwen3-1.7B-Q4_0-imat-own.gguf
+effbcd3dad16766f1c79e3ab92b5301683979bd69686827e012d3461d57acb93  /home/group10/models/Qwen3-1.7B-Q4_K_M-imat-generic.gguf
+b812d0d6e681ce5f7d0b53a151f3753b6bd21f1a0d44d60dab84105daed0475e  /home/group10/models/Qwen3-1.7B-Q4_0-imat-generic.gguf
