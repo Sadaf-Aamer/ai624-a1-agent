@@ -1,0 +1,1 @@
+server flags: -t 3 -tb 4 -fa off | client flags: --cache-prompt --history-reasoning drop | model: /home/group10/models/Qwen3-1.7B-F16.gguf

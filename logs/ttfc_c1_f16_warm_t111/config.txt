@@ -1,0 +1,1 @@
+server flags: -t 4 | client flags:  | model: /home/group10/models/Qwen3-1.7B-F16.gguf

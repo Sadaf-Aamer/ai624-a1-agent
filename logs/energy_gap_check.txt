@@ -1,0 +1,6 @@
+ch2_agent_f16_t101_t111_t149                  samples  13189  gaps>=10s 0  lost_s 0  span_h 7.54
+ch3a_cache_f16_t101_t111_t149                 samples   5631  gaps>=10s 0  lost_s 0  span_h 3.22
+ch3b_cache_drop_f16_t101_t111_t149            samples   5536  gaps>=10s 0  lost_s 0  span_h 3.17
+ch3c_cache_drop_faoff_f16_t101_t111_t149      samples   3898  gaps>=10s 0  lost_s 0  span_h 2.23
+ch4d_q4km_imatgen_t101_t111_t149              samples   2350  gaps>=10s 0  lost_s 0  span_h 1.34
+ch5c_q4km_imatgen_kq8_t101_t111_t149          samples   1454  gaps>=10s 0  lost_s 0  span_h 0.83
