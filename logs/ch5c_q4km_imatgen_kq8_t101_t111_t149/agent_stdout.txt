@@ -1,0 +1,7 @@
+history_reasoning = drop
+3 task(s) -> /home/group10/a1-agent/logs/ch5c_q4km_imatgen_kq8_t101_t111_t149/agent
+multi_turn_long_context_101: success=True calls=3 validity=1.0 wall=1297.65s 
+multi_turn_long_context_111: success=False calls=3 validity=1.0 wall=449.73s multi_turn:empty_turn_model_response
+multi_turn_long_context_149: success=True calls=6 validity=1.0 wall=1250.93s 
+session success: 2/3
+per-turn accuracy (free-running): 9/12

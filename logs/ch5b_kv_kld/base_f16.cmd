@@ -1,0 +1,1 @@
+/home/group10/llama.cpp/build/bin/llama-perplexity -m /home/group10/models/Qwen3-1.7B-Q4_K_M-imat-generic.gguf -c 4096 --chunks 6 -t 4 -fa off -f /home/group10/a1-agent/data/ch5b/agent_text.txt -ctk f16 -ctv f16 --kl-divergence-base /home/group10/a1-agent/data/ch5b/base_f16.kld

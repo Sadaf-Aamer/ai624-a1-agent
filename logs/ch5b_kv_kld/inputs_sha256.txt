@@ -1,0 +1,3 @@
+effbcd3dad16766f1c79e3ab92b5301683979bd69686827e012d3461d57acb93  /home/group10/models/Qwen3-1.7B-Q4_K_M-imat-generic.gguf
+cce4be68ece78c50fc59655595145cabb9770665e16d9c32b65559102a1e137f  /home/group10/a1-agent/data/ch5b/agent_text.txt
+559330 /home/group10/a1-agent/data/ch5b/agent_text.txt
