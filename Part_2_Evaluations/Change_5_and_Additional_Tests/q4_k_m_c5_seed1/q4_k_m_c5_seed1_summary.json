@@ -1,0 +1,13 @@
+{
+  "run": "q4_k_m_c5_seed1",
+  "exit_code": 0,
+  "sessions_completed": 21,
+  "sessions_passed": 2,
+  "sessions_total": 21,
+  "turns_passed": 49,
+  "turns_total": 103,
+  "turns_reached": 86,
+  "overflows": 4,
+  "cap_hits": 29,
+  "runtime_minutes": 23.02
+}

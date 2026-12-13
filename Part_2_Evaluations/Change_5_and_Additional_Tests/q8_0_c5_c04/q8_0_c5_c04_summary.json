@@ -1,0 +1,11 @@
+{
+  "run": "q8_0_c5_c04",
+  "exit_code": 0,
+  "sessions_completed": 1,
+  "sessions_passed": 0,
+  "turns_passed": 4,
+  "turns_reached": 8,
+  "overflows": 1,
+  "cap_hits": 7,
+  "runtime_minutes": 2.0
+}

@@ -1,0 +1,5 @@
+history_reasoning = drop
+1 task(s) -> results/q8_0_c5_c04
+multi_turn_long_context_c04: success=False calls=4 validity=1.0 wall=104.99s llm_error
+session success: 0/1
+per-turn accuracy (free-running): 4/8

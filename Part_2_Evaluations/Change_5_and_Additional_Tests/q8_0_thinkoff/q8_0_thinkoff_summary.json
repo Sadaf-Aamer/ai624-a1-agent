@@ -1,0 +1,13 @@
+{
+  "run": "q8_0_thinkoff",
+  "exit_code": 0,
+  "sessions_completed": 21,
+  "sessions_passed": 1,
+  "sessions_total": 21,
+  "turns_passed": 33,
+  "turns_total": 103,
+  "turns_reached": 76,
+  "overflows": 7,
+  "cap_hits": 12,
+  "runtime_minutes": 13.57
+}
