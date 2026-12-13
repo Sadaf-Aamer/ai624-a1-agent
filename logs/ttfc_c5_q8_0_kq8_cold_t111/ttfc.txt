@@ -1,0 +1,1 @@
+mode=cold load_s=30.0 first_call_s=141.5 ttfc_s=171.5 ttfc_min=2.9

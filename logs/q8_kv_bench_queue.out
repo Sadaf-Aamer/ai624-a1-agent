@@ -1,0 +1,22 @@
+finished kvf16_faoff_tg32_d8192 rc=0
+finished kvf16_faoff_tg32_d14336 rc=0
+finished kvf16_faoff_pp512_d8192 rc=0
+finished k8_faoff_tg32_d8192 rc=0
+finished k8_faoff_tg32_d14336 rc=0
+finished k8_faoff_pp512_d8192 rc=0
+finished k4_faoff_tg32_d8192 rc=0
+finished k4_faoff_tg32_d14336 rc=0
+finished k4_faoff_pp512_d8192 rc=0
+finished kvf16_faon_tg32_d8192 rc=0
+finished kvf16_faon_tg32_d14336 rc=0
+finished kvf16_faon_pp512_d8192 rc=0
+finished k8v8_faon_tg32_d8192 rc=0
+finished k8v8_faon_tg32_d14336 rc=0
+finished k8v8_faon_pp512_d8192 rc=0
+finished k8v4_faon_tg32_d8192 rc=0
+finished k8v4_faon_tg32_d14336 rc=0
+finished k8v4_faon_pp512_d8192 rc=0
+finished k4v4_faon_tg32_d8192 rc=0
+finished k4v4_faon_tg32_d14336 rc=0
+finished k4v4_faon_pp512_d8192 rc=0
+DONE

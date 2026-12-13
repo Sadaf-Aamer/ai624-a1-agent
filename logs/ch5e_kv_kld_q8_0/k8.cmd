@@ -1,0 +1,1 @@
+/home/group10/llama.cpp/build/bin/llama-perplexity -m /home/group10/models/Qwen3-1.7B-Q8_0.gguf -c 4096 --chunks 6 -t 4 -fa off -ctk q8_0 -ctv f16 --kl-divergence-base /home/group10/a1-agent/data/ch5e/base_f16.kld --kl-divergence
