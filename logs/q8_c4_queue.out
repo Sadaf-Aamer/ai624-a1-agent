@@ -1,0 +1,16 @@
+Sun Dec 13 02:28:31 PKT 2026 START agent
+server_load_s 5.27
+history_reasoning = drop
+3 task(s) -> /home/group10/a1-agent/logs/ch4e_q8_0_t101_t111_t149/agent
+multi_turn_long_context_101: success=True calls=3 validity=1.0 wall=2753.64s 
+multi_turn_long_context_111: success=False calls=2 validity=1.0 wall=669.95s multi_turn:empty_turn_model_response
+multi_turn_long_context_149: success=False calls=6 validity=1.0 wall=1937.24s multi_turn:instance_state_mismatch
+session success: 1/3
+per-turn accuracy (free-running): 4/12
+throttled=0x0
+DONE
+Sun Dec 13 03:58:00 PKT 2026 START ttfc cold
+mode=cold load_s=30.3 first_call_s=186.5 ttfc_s=216.8 ttfc_min=3.6
+Sun Dec 13 04:01:57 PKT 2026 START ttfc warm
+mode=warm load_s=4.9 first_call_s=186.5 ttfc_s=191.4 ttfc_min=3.2
+Sun Dec 13 04:05:28 PKT 2026 ALL DONE
