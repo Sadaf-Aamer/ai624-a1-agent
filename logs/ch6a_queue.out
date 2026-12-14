@@ -1,0 +1,31 @@
+START quant_ref_q8_0
+START kld_ref_q8_0
+END kld_ref_q8_0 rc=0
+START quant_attn_q
+START kld_attn_q
+END kld_attn_q rc=0
+START quant_attn_k
+START kld_attn_k
+END kld_attn_k rc=0
+START quant_attn_v
+START kld_attn_v
+END kld_attn_v rc=0
+START quant_attn_output
+START kld_attn_output
+END kld_attn_output rc=0
+START quant_ffn_gate
+START kld_ffn_gate
+END kld_ffn_gate rc=0
+START quant_ffn_up
+START kld_ffn_up
+END kld_ffn_up rc=0
+START quant_ffn_down
+START kld_ffn_down
+END kld_ffn_down rc=0
+START quant_output
+START kld_output
+END kld_output rc=0
+START quant_token_embd
+START kld_token_embd
+END kld_token_embd rc=0
+DONE

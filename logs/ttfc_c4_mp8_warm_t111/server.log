@@ -1,0 +1,22 @@
+0.00.000.881 I srv  llama_server: initializing ...
+0.00.002.182 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.003.032 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.004.547 I srv    load_model: loading model '/home/group10/models/Qwen3-1.7B-MP8.gguf'
+0.00.462.183 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.03.725.640 I cmn          init: llama threadpool init, n_threads = 3
+0.04.814.874 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 16384, kv_unified = 'false'
+0.04.817.205 W srv          init: --cache-idle-slots requires --cache-ram, disabling
+0.04.827.135 I srv  server_run_i: model loaded
+0.04.827.144 I srv  server_on_li: listening on http://127.0.0.1:8080
+0.05.109.286 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.05.109.905 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+1.22.012.185 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   2048, progress = 0.67, t =  76.90 s / 26.63 tokens per second
+2.39.711.200 I slot print_timing: id  0 | task 0 | n_gen =    100, tg =   4.69 t/s, tg_3s =   4.74 t/s
+2.42.727.210 I slot print_timing: id  0 | task 0 | n_gen =    114, tg =   4.68 t/s, tg_3s =   4.64 t/s
+2.42.942.363 I slot print_timing: id  0 | task 0 | prompt eval time =  133491.49 ms /  3042 tokens (   43.88 ms per token,    22.79 tokens per second)
+2.42.942.369 I slot print_timing: id  0 | task 0 |        eval time =   24340.93 ms /   115 tokens (  213.52 ms per token,     4.68 tokens per second)
+2.42.942.370 I slot print_timing: id  0 | task 0 |       total time =  157832.41 ms /  3157 tokens
+2.42.942.375 I slot print_timing: id  0 | task 0 |    graphs reused =        113
+2.42.942.376 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2.42.942.541 I slot      release: id  0 | task 0 | stop processing: n_tokens = 3156, truncated = 0
+2.42.981.345 I srv    operator(): operator(): cleaning up before exit...

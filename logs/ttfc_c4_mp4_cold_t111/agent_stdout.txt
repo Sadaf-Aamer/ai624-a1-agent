@@ -1,0 +1,4 @@
+history_reasoning = drop
+1 task(s) -> /home/group10/a1-agent/logs/ttfc_c4_mp4_cold_t111/agent
+multi_turn_long_context_111: success=False calls=1 validity=1.0 wall=143.16s truncated
+session success: 0/1

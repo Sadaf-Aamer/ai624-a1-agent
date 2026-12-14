@@ -1,0 +1,7 @@
+history_reasoning = drop
+3 task(s) -> /home/group10/a1-agent/logs/ch4i_mp4k_t101_t111_t149/agent
+multi_turn_long_context_101: success=True calls=3 validity=1.0 wall=1727.13s 
+multi_turn_long_context_111: success=False calls=10 validity=1.0 wall=1777.17s multi_turn:empty_turn_model_response
+multi_turn_long_context_149: success=False calls=3 validity=1.0 wall=3773.88s multi_turn:empty_turn_model_response
+session success: 1/3
+per-turn accuracy (free-running): 8/12

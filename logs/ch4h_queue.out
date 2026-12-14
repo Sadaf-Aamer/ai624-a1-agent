@@ -1,0 +1,34 @@
+START quant_MP4K
+START kld_own_MP4K
+END kld_own_MP4K rc=0
+START kld_wiki_MP4K
+END kld_wiki_MP4K rc=0
+START pp512_MP4K
+END pp512_MP4K rc=0
+START tg32_d0_MP4K
+END tg32_d0_MP4K rc=0
+START tg32_d8192_MP4K
+END tg32_d8192_MP4K rc=0
+START quant_MP4
+START kld_own_MP4
+END kld_own_MP4 rc=0
+START kld_wiki_MP4
+END kld_wiki_MP4 rc=0
+START pp512_MP4
+END pp512_MP4 rc=0
+START tg32_d0_MP4
+END tg32_d0_MP4 rc=0
+START tg32_d8192_MP4
+END tg32_d8192_MP4 rc=0
+START quant_MP8
+START kld_own_MP8
+END kld_own_MP8 rc=0
+START kld_wiki_MP8
+END kld_wiki_MP8 rc=0
+START pp512_MP8
+END pp512_MP8 rc=0
+START tg32_d0_MP8
+END tg32_d0_MP8 rc=0
+START tg32_d8192_MP8
+END tg32_d8192_MP8 rc=0
+DONE

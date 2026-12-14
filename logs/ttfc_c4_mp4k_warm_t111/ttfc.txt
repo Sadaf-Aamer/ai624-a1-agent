@@ -1,0 +1,1 @@
+mode=warm load_s=4.7 first_call_s=148.4 ttfc_s=153.1 ttfc_min=2.6

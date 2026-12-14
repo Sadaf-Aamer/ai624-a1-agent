@@ -1,0 +1,30 @@
+{
+  "run_name": "agent",
+  "server": "http://127.0.0.1:8080",
+  "oracle": false,
+  "client": {
+    "cache_prompt": true,
+    "enable_thinking": true,
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "max_tokens": 2048,
+    "seed": 1234
+  },
+  "n_tasks": 1,
+  "suite": "bfcl",
+  "split": "all",
+  "max_model_calls": 1,
+  "agent_git_commit": "91f03c7",
+  "bfcl_filler_patch": {
+    "patched": true,
+    "imported_from_bfcl_root": true,
+    "lengths": {
+      "MA_5_EXTENSION": 500,
+      "MA_20_EXTENSION": 500,
+      "WATCH_LIST_EXTENSION": 500,
+      "TRANSACTION_HISTORY_EXTENSION": 100
+    }
+  }
+}

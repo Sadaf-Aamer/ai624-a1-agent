@@ -1,0 +1,10 @@
+-rw-rw-r-- 1 group10 group10 2165039712 Dec 14 01:25 /home/group10/models/scan/q8_ref_q8_0.gguf
+-rw-rw-r-- 1 group10 group10 2106319456 Dec 14 01:33 /home/group10/models/scan/q8_attn_q.gguf
+-rw-rw-r-- 1 group10 group10 2135679584 Dec 14 01:40 /home/group10/models/scan/q8_attn_k.gguf
+-rw-rw-r-- 1 group10 group10 2135679584 Dec 14 01:48 /home/group10/models/scan/q8_attn_v.gguf
+-rw-rw-r-- 1 group10 group10 2106319456 Dec 14 01:55 /home/group10/models/scan/q8_attn_output.gguf
+-rw-rw-r-- 1 group10 group10 1988878944 Dec 14 02:03 /home/group10/models/scan/q8_ffn_gate.gguf
+-rw-rw-r-- 1 group10 group10 1988878944 Dec 14 02:10 /home/group10/models/scan/q8_ffn_up.gguf
+-rw-rw-r-- 1 group10 group10 1988878944 Dec 14 02:16 /home/group10/models/scan/q8_ffn_down.gguf
+-rw-rw-r-- 1 group10 group10 2009457248 Dec 14 02:23 /home/group10/models/scan/q8_output.gguf
+-rw-rw-r-- 1 group10 group10 2009457248 Dec 14 02:30 /home/group10/models/scan/q8_token_embd.gguf

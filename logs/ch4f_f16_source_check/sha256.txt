@@ -1,0 +1,2 @@
+cfb711e141b5758350a74cc7542049477afd883b4a7566e034245621d459e10f  /tmp/q4km_from_f16.gguf
+effbcd3dad16766f1c79e3ab92b5301683979bd69686827e012d3461d57acb93  /home/group10/models/Qwen3-1.7B-Q4_K_M-imat-generic.gguf
