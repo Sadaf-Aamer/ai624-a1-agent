@@ -79,6 +79,7 @@ def run_session(task: dict, client, *, long_context: bool = True, log_path: Path
 
             messages.append(_assistant(msg, reasoning, tool_calls))
             step_calls, n_valid, tool_s, problems = [], 0, 0.0, []
+            chars_raw = chars_sent = 0
             for tc in tool_calls:
                 name = tc.get("function", {}).get("name", "")
                 try:
@@ -96,10 +97,13 @@ def run_session(task: dict, client, *, long_context: bool = True, log_path: Path
                 else:
                     problems.append(f"{name}: {reason}")
                     output = f"Error: invalid tool call ({reason})"
-                messages.append({"role": "tool", "tool_call_id": tc.get("id", ""), "content": output})
+                sent = trim_tool_output(output)
+                chars_raw += len(output); chars_sent += len(sent)
+                messages.append({"role": "tool", "tool_call_id": tc.get("id", ""), "content": sent})
             turn_steps.append(step_calls)
             rec.update(finish="tool_calls", n_calls=len(tool_calls), n_valid=n_valid,
-                       tool_s=round(tool_s, 4), calls=step_calls, invalid=problems)
+                       tool_s=round(tool_s, 4), calls=step_calls, invalid=problems,
+                       tool_chars_raw=chars_raw, tool_chars_sent=chars_sent)
             steps.append(rec)
             _append(log_path, rec)
         else:
@@ -152,6 +156,32 @@ def _per_turn_fields(task: dict, steps: list[dict]) -> dict:
 
 
 HISTORY_REASONING = "keep"  # set from --history-reasoning (Change 3b)
+
+# --- Task 7: tool-output filter ---
+TRIM = {"on": False, "max_items": 10, "max_chars": 300}  # set from --trim-tool-output (Task 7)
+
+
+def _trim(obj):
+    if isinstance(obj, list):
+        n, k = len(obj), TRIM["max_items"]
+        kept = [_trim(x) for x in obj[:k]]
+        return kept + [f"... {n - k} more items omitted"] if n > k else kept
+    if isinstance(obj, dict):
+        return {key: _trim(val) for key, val in obj.items()}
+    if isinstance(obj, str) and len(obj) > TRIM["max_chars"]:
+        return obj[:TRIM["max_chars"]] + f"... [{len(obj) - TRIM['max_chars']} chars omitted]"
+    return obj
+
+
+def trim_tool_output(text: str) -> str:
+    """Shorten a tool output for the model's context only (backend state is unchanged)."""
+    if not TRIM["on"]:
+        return text
+    try:
+        return json.dumps(_trim(json.loads(text)))
+    except (json.JSONDecodeError, TypeError):
+        limit = 4 * TRIM["max_chars"]
+        return text if len(text) <= limit else text[:limit] + f"... [{len(text) - limit} chars omitted]"
 
 
 def _assistant(msg: dict, reasoning: str, tool_calls: list | None = None) -> dict:
@@ -221,8 +251,13 @@ def main() -> None:
     p.add_argument("--out", default="results")
     p.add_argument("--history-reasoning", default="keep", choices=["keep", "drop"],
                    help="keep: send past reasoning back (baseline); drop: never send it (stable prefix for caching)")
+    p.add_argument("--trim-tool-output", action="store_true", help="Task 7: shorten long tool outputs for the model")
+    p.add_argument("--trim-max-items", type=int, default=10, help="keep the first N items of any list")
+    p.add_argument("--trim-max-chars", type=int, default=300, help="keep the first N characters of any string")
     a = p.parse_args()
     globals()["HISTORY_REASONING"] = a.history_reasoning
+    TRIM.update(on=a.trim_tool_output, max_items=a.trim_max_items, max_chars=a.trim_max_chars)
+    print("trim_tool_output =", TRIM, flush=True)
     print("history_reasoning =", a.history_reasoning, flush=True)
 
     tasks = load_tasks(suite=a.suite, split=a.split)
@@ -241,7 +276,8 @@ def main() -> None:
         "run_name": a.run_name, "server": a.server, "oracle": a.oracle,
         "client": client.config() if client else None, "n_tasks": len(tasks),
         "suite": a.suite, "split": a.split, "max_model_calls": a.max_model_calls,
-        "agent_git_commit": _git_commit(), "bfcl_filler_patch": bfcl_patch_status()}, indent=2))
+        "agent_git_commit": _git_commit(), "bfcl_filler_patch": bfcl_patch_status(),
+        "history_reasoning": a.history_reasoning, "trim_tool_output": dict(TRIM)}, indent=2))
 
     print(f"{len(tasks)} task(s) -> {out_dir}")
     for task in tasks:
