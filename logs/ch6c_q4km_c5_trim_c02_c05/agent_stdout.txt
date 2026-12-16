@@ -1,0 +1,7 @@
+trim_tool_output = {'on': True, 'max_items': 10, 'max_chars': 300}
+history_reasoning = drop
+2 task(s) -> /home/group10/a1-agent/logs/ch6c_q4km_c5_trim_c02_c05/agent
+multi_turn_long_context_c02: success=False calls=7 validity=1.0 wall=1020.11s multi_turn:empty_turn_model_response
+multi_turn_long_context_c05: success=False calls=10 validity=1.0 wall=1138.4s multi_turn:empty_turn_model_response
+session success: 0/2
+per-turn accuracy (free-running): 15/18
