@@ -32,7 +32,7 @@ def run_session(task: dict, client, *, long_context: bool = True, log_path: Path
     """max_model_calls > 0 stops the session early (for very slow configs); it is then reported as truncated."""
     env = BFCLEnv(task, long_context=long_context)
     tools = openai_tools(task["involved_classes"], task.get("excluded_function", []))
-    messages: list[dict] = []
+    messages: list[dict] = [{"role": "system", "content": C8["system_prompt"]}] if C8["system_prompt"] else []
     decoded: list[list[list[str]]] = []
     steps: list[dict] = []
     failure = None
@@ -70,6 +70,9 @@ def run_session(task: dict, client, *, long_context: bool = True, log_path: Path
                 content_chars=len(msg.get("content") or ""),
             )
             tool_calls = msg.get("tool_calls") or []
+            calls_dropped = 0
+            if C8["sequential"] and len(tool_calls) > 1:
+                calls_dropped, tool_calls = len(tool_calls) - 1, tool_calls[:1]
             if not tool_calls:  # text answer -> this user turn is finished
                 messages.append(_assistant(msg, reasoning))
                 rec.update(finish="text", n_calls=0, n_valid=0, tool_s=0.0)
@@ -103,7 +106,7 @@ def run_session(task: dict, client, *, long_context: bool = True, log_path: Path
             turn_steps.append(step_calls)
             rec.update(finish="tool_calls", n_calls=len(tool_calls), n_valid=n_valid,
                        tool_s=round(tool_s, 4), calls=step_calls, invalid=problems,
-                       tool_chars_raw=chars_raw, tool_chars_sent=chars_sent)
+                       tool_chars_raw=chars_raw, tool_chars_sent=chars_sent, calls_dropped=calls_dropped)
             steps.append(rec)
             _append(log_path, rec)
         else:
@@ -156,6 +159,8 @@ def _per_turn_fields(task: dict, steps: list[dict]) -> dict:
 
 
 HISTORY_REASONING = "keep"  # set from --history-reasoning (Change 3b)
+# --- C8: system prompt + sequential calls ---
+C8 = {"system_prompt": "", "sequential": False}  # set from --system-prompt / --sequential-calls
 
 # --- Task 7: tool-output filter ---
 TRIM = {"on": False, "max_items": 10, "max_chars": 300}  # set from --trim-tool-output (Task 7)
@@ -254,8 +259,13 @@ def main() -> None:
     p.add_argument("--trim-tool-output", action="store_true", help="Task 7: shorten long tool outputs for the model")
     p.add_argument("--trim-max-items", type=int, default=10, help="keep the first N items of any list")
     p.add_argument("--trim-max-chars", type=int, default=300, help="keep the first N characters of any string")
+    p.add_argument("--system-prompt", default="", help="C8: file with a system prompt (empty = none)")
+    p.add_argument("--sequential-calls", action="store_true", help="C8: execute only the first tool call per step")
     a = p.parse_args()
     globals()["HISTORY_REASONING"] = a.history_reasoning
+    C8.update(system_prompt=Path(a.system_prompt).read_text(encoding="utf-8").strip() if a.system_prompt else "",
+              sequential=a.sequential_calls)
+    print("c8 =", {"system_prompt_chars": len(C8["system_prompt"]), "sequential": C8["sequential"]}, flush=True)
     TRIM.update(on=a.trim_tool_output, max_items=a.trim_max_items, max_chars=a.trim_max_chars)
     print("trim_tool_output =", TRIM, flush=True)
     print("history_reasoning =", a.history_reasoning, flush=True)
@@ -277,7 +287,7 @@ def main() -> None:
         "client": client.config() if client else None, "n_tasks": len(tasks),
         "suite": a.suite, "split": a.split, "max_model_calls": a.max_model_calls,
         "agent_git_commit": _git_commit(), "bfcl_filler_patch": bfcl_patch_status(),
-        "history_reasoning": a.history_reasoning, "trim_tool_output": dict(TRIM)}, indent=2))
+        "history_reasoning": a.history_reasoning, "trim_tool_output": dict(TRIM), "system_prompt": C8["system_prompt"], "sequential_calls": C8["sequential"]}, indent=2))
 
     print(f"{len(tasks)} task(s) -> {out_dir}")
     for task in tasks:
