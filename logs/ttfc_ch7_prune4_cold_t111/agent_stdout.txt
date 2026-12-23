@@ -1,0 +1,7 @@
+c8 = {'system_prompt_chars': 0, 'sequential': False}
+trim_tool_output = {'on': True, 'max_items': 10, 'max_chars': 300}
+history_reasoning = drop
+1 task(s) -> /home/group10/a1-agent/logs/ttfc_ch7_prune4_cold_t111/agent
+multi_turn_long_context_111: success=False calls=0 validity=None wall=123.1s truncated
+session success: 0/1
+per-turn accuracy (free-running): 0/1

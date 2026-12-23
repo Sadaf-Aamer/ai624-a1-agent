@@ -1,0 +1,1 @@
+51c2cbe461a348415f4fe48c24c4da0d9917c4f3907741a62bb220cfc6b27136  /home/group10/models/qwen3-1.7b-prune2-rec-Q4_K_M.gguf

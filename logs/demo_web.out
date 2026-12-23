@@ -1,0 +1,10 @@
+nohup: ignoring input
+model: /home/group10/models/qwen3-1.7b-awq-rec-Q4_K_M.gguf (1.2G) | sha256 246a0000… | flags: -c 16384 -np 1 -t 3 -tb 4 -fa off -ctk q8_0 -ctv f16 --jinja --cache-ram 0
+model evicted from page cache (cold start)
+cold start: server ready in 19.7 s
+stack: {'system_prompt_chars': 616, 'sequential': True, 'trim': {'on': True, 'max_items': 10, 'max_chars': 300}, 'history_reasoning': 'drop'}
+[selftest] warm-up turn (first call reads the full system prompt + tools) ...
+[selftest] warm-up first call: read 3157 tokens (0 from cache) prefill 101.4 s + decode 15.4 s
+[selftest] New session -> probe turn ...
+[selftest] after New session: 3142 of 3158 prompt tokens reused from cache (99%), prefill 0.7 s -> OK: New session keeps the cache
+demo web UI on http://127.0.0.1:7860  (scenario multi_turn_long_context_108, dev split)

@@ -1,0 +1,20 @@
+0.00.001.017 I srv  llama_server: initializing ...
+0.00.002.341 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.003.032 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.004.373 I srv    load_model: loading model '/home/group10/models/qwen3-1.7b-prune2-rec-Q4_K_M.gguf'
+0.00.462.943 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.03.547.355 I cmn          init: llama threadpool init, n_threads = 3
+0.04.263.014 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 16384, kv_unified = 'false'
+0.04.263.088 W srv          init: --cache-idle-slots requires --cache-ram, disabling
+0.04.268.072 I srv  server_run_i: model loaded
+0.04.268.081 I srv  server_on_li: listening on http://127.0.0.1:8080
+0.04.553.351 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.04.553.945 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.59.281.031 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   2048, progress = 0.67, t =  54.73 s / 37.42 tokens per second
+1.39.171.894 I slot print_timing: id  0 | task 0 | prompt eval time =   90331.76 ms /  3042 tokens (   29.69 ms per token,    33.68 tokens per second)
+1.39.171.901 I slot print_timing: id  0 | task 0 |        eval time =    4286.15 ms /    32 tokens (  138.26 ms per token,     7.23 tokens per second)
+1.39.171.902 I slot print_timing: id  0 | task 0 |       total time =   94617.91 ms /  3074 tokens
+1.39.171.908 I slot print_timing: id  0 | task 0 |    graphs reused =         30
+1.39.171.909 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+1.39.172.656 I slot      release: id  0 | task 0 | stop processing: n_tokens = 3073, truncated = 0
+1.39.208.811 I srv    operator(): operator(): cleaning up before exit...

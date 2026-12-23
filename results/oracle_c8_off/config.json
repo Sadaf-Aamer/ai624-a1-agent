@@ -1,0 +1,29 @@
+{
+  "run_name": "oracle_c8_off",
+  "server": "http://127.0.0.1:8080",
+  "oracle": true,
+  "client": null,
+  "n_tasks": 39,
+  "suite": "all",
+  "split": "all",
+  "max_model_calls": 0,
+  "agent_git_commit": "4c7b2aa",
+  "bfcl_filler_patch": {
+    "patched": true,
+    "imported_from_bfcl_root": true,
+    "lengths": {
+      "MA_5_EXTENSION": 500,
+      "MA_20_EXTENSION": 500,
+      "WATCH_LIST_EXTENSION": 500,
+      "TRANSACTION_HISTORY_EXTENSION": 100
+    }
+  },
+  "history_reasoning": "keep",
+  "trim_tool_output": {
+    "on": true,
+    "max_items": 10,
+    "max_chars": 300
+  },
+  "system_prompt": "",
+  "sequential_calls": false
+}

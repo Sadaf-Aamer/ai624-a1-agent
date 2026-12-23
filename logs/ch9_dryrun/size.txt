@@ -1,0 +1,1 @@
+-rw-rw-r-- 1 group10 group10 1283504736 Dec 18 04:17 /home/group10/models/Qwen3-1.7B-C9test.gguf

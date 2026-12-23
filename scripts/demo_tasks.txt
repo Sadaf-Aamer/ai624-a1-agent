@@ -1,0 +1,9 @@
+# A1 demo requests - written for the demo, NOT taken from the 21 test or 18 dev tasks.
+# One request per line; a blank line starts a new session (fresh backend state).
+Show me the stocks currently in my watchlist.
+Add Apple to my watchlist and tell me its current price.
+How much money is in my trading account right now?
+
+Find the stock symbol for Tesla and get its latest stock information.
+Buy 5 shares of Tesla at the current price.
+Show me the details of the order you just placed.

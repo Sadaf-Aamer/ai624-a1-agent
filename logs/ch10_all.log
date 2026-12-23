@@ -1,0 +1,18 @@
+Fri Dec 18 20:48:38 PKT 2026 START C10 agent
+server_load_s 4.11
+c8 = {'system_prompt_chars': 616, 'sequential': True}
+trim_tool_output = {'on': True, 'max_items': 10, 'max_chars': 300}
+history_reasoning = drop
+3 task(s) -> /home/group10/a1-agent/logs/ch10_agent_t101_t111_t149/agent
+multi_turn_long_context_101: success=True calls=3 validity=1.0 wall=428.95s 
+multi_turn_long_context_111: success=False calls=3 validity=1.0 wall=590.83s multi_turn:empty_turn_model_response
+multi_turn_long_context_149: success=True calls=7 validity=1.0 wall=693.34s 
+session success: 2/3
+per-turn accuracy (free-running): 9/12
+throttled=0x0
+DONE
+Fri Dec 18 21:17:16 PKT 2026 START ttfc_cold
+mode=cold load_s=19.6 first_call_s=122.5 ttfc_s=142.1 ttfc_min=2.4
+Fri Dec 18 21:20:09 PKT 2026 START ttfc_warm
+mode=warm load_s=4.7 first_call_s=122.6 ttfc_s=127.3 ttfc_min=2.1
+Fri Dec 18 21:22:56 PKT 2026 ALL DONE

@@ -1,0 +1,38 @@
+{
+  "run_name": "agent",
+  "server": "http://127.0.0.1:8080",
+  "oracle": false,
+  "client": {
+    "cache_prompt": true,
+    "enable_thinking": true,
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "max_tokens": 2048,
+    "seed": 1234
+  },
+  "n_tasks": 3,
+  "suite": "bfcl",
+  "split": "all",
+  "max_model_calls": 0,
+  "agent_git_commit": "4c7b2aa",
+  "bfcl_filler_patch": {
+    "patched": true,
+    "imported_from_bfcl_root": true,
+    "lengths": {
+      "MA_5_EXTENSION": 500,
+      "MA_20_EXTENSION": 500,
+      "WATCH_LIST_EXTENSION": 500,
+      "TRANSACTION_HISTORY_EXTENSION": 100
+    }
+  },
+  "history_reasoning": "drop",
+  "trim_tool_output": {
+    "on": true,
+    "max_items": 10,
+    "max_chars": 300
+  },
+  "system_prompt": "You are an assistant that completes the user's requests by calling the provided tools.\nRules:\n1. When the user asks you to do, change, check or look up something, call the matching tool. Do not only describe what you would do.\n2. Use only argument values that the user stated or that earlier tool results returned. Never write placeholders such as '<symbol>' or '<id>'.\n3. If an argument depends on the result of another call, make that call first and wait for its result before the next call.\n4. Remember details the user gave earlier in the conversation (names, IDs, amounts, limits) and reuse them in later calls.",
+  "sequential_calls": true
+}

@@ -1,0 +1,3 @@
+model: /home/group10/models/Qwen3-1.7B-Q4_K_M-imat-generic.gguf (1.2G)
+server flags: -c 16384 -np 1 -t 3 -tb 4 -fa off -ctk q8_0 -ctv f16 --jinja --cache-ram 0
+cold start: model loaded and server ready in 20.6 s

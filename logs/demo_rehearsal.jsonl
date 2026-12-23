@@ -1,0 +1,2 @@
+{"user": "Show me the stocks currently in my watchlist.", "turn_s": 145.3, "prefill_s": 102.49, "decode_s": 42.73, "tool_s": 0.0001, "calls": 1, "valid": 1}
+{"user": "Add Apple to my watchlist and tell me its current price.", "turn_s": 106.2, "prefill_s": 17.37, "decode_s": 88.8, "tool_s": 0.0004, "calls": 2, "valid": 2}

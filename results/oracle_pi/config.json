@@ -1,0 +1,7 @@
+{
+  "run_name": "oracle_pi",
+  "server": "http://127.0.0.1:8080",
+  "oracle": true,
+  "client": null,
+  "n_tasks": 39
+}

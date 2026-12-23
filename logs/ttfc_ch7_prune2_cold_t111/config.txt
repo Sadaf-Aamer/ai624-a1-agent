@@ -1,0 +1,1 @@
+server flags: -t 3 -tb 4 -fa off -ctk q8_0 -ctv f16 | client flags: --cache-prompt --history-reasoning drop --trim-tool-output | model: /home/group10/models/qwen3-1.7b-prune2-rec-Q4_K_M.gguf

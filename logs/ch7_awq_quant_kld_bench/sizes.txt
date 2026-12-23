@@ -1,0 +1,1 @@
+-rw-rw-r-- 1 group10 group10 1282439360 Dec 18 08:11 /home/group10/models/qwen3-1.7b-awq-rec-Q4_K_M.gguf

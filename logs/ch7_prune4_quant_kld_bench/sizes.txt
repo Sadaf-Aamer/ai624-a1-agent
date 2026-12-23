@@ -1,0 +1,1 @@
+-rw-rw-r-- 1 group10 group10 1161551520 Dec 17 15:15 /home/group10/models/qwen3-1.7b-prune4-rec-Q4_K_M.gguf

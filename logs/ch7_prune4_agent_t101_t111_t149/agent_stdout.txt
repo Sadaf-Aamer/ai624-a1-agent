@@ -1,0 +1,9 @@
+c8 = {'system_prompt_chars': 0, 'sequential': False}
+trim_tool_output = {'on': True, 'max_items': 10, 'max_chars': 300}
+history_reasoning = drop
+3 task(s) -> /home/group10/a1-agent/logs/ch7_prune4_agent_t101_t111_t149/agent
+multi_turn_long_context_101: success=False calls=2 validity=1.0 wall=274.4s multi_turn:empty_turn_model_response
+multi_turn_long_context_111: success=False calls=3 validity=1.0 wall=777.09s multi_turn:empty_turn_model_response
+multi_turn_long_context_149: success=False calls=9 validity=1.0 wall=1202.18s multi_turn:instance_state_mismatch
+session success: 0/3
+per-turn accuracy (free-running): 2/12
