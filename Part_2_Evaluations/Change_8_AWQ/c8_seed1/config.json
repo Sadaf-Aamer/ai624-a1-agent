@@ -1,0 +1,36 @@
+{
+  "run_name": "c8_seed1",
+  "server": "http://127.0.0.1:8080",
+  "oracle": false,
+  "client": {
+    "cache_prompt": true,
+    "enable_thinking": true,
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "max_tokens": 2048,
+    "seed": 1
+  },
+  "n_tasks": 21,
+  "suite": "all",
+  "split": "test",
+  "max_model_calls": 0,
+  "agent_git_commit": "91f03c7",
+  "bfcl_filler_patch": {
+    "patched": true,
+    "imported_from_bfcl_root": true,
+    "lengths": {
+      "MA_5_EXTENSION": 500,
+      "MA_20_EXTENSION": 500,
+      "WATCH_LIST_EXTENSION": 500,
+      "TRANSACTION_HISTORY_EXTENSION": 100
+    }
+  },
+  "history_reasoning": "drop",
+  "trim_tool_output": {
+    "on": true,
+    "max_items": 10,
+    "max_chars": 300
+  }
+}

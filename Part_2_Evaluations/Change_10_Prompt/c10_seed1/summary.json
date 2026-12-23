@@ -1,0 +1,20 @@
+{
+  "run": "c10_seed1",
+  "sessions_passed": 6,
+  "sessions_total": 21,
+  "turns_passed": 75,
+  "turns_total": 103,
+  "turns_reached": 103,
+  "overflows": 0,
+  "cap_hits": 0,
+  "calls_dropped": 16,
+  "placeholder_calls": 0,
+  "passed_tasks": [
+    "101",
+    "107",
+    "123",
+    "127",
+    "135",
+    "149"
+  ]
+}

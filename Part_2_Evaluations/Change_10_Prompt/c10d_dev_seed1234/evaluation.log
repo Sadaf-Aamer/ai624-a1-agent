@@ -1,0 +1,24 @@
+c8 = {'system_prompt_chars': 616, 'sequential': True}
+trim_tool_output = {'on': True, 'max_items': 10, 'max_chars': 300}
+history_reasoning = drop
+18 task(s) -> results/c10d_dev_seed1234
+multi_turn_long_context_100: success=True calls=3 validity=1.0 wall=16.96s 
+multi_turn_long_context_104: success=False calls=4 validity=1.0 wall=18.79s multi_turn:execution_response_mismatch
+multi_turn_long_context_108: success=False calls=3 validity=1.0 wall=41.04s multi_turn:instance_state_mismatch
+multi_turn_long_context_114: success=False calls=5 validity=1.0 wall=34.79s multi_turn:execution_response_mismatch
+multi_turn_long_context_116: success=True calls=6 validity=1.0 wall=28.51s 
+multi_turn_long_context_118: success=False calls=6 validity=1.0 wall=40.12s multi_turn:instance_state_mismatch
+multi_turn_long_context_120: success=True calls=5 validity=1.0 wall=31.98s 
+multi_turn_long_context_122: success=True calls=4 validity=1.0 wall=18.63s 
+multi_turn_long_context_126: success=True calls=5 validity=1.0 wall=23.95s 
+multi_turn_long_context_128: success=False calls=5 validity=1.0 wall=32.29s multi_turn:instance_state_mismatch
+multi_turn_long_context_130: success=True calls=5 validity=1.0 wall=24.19s 
+multi_turn_long_context_132: success=False calls=2 validity=1.0 wall=11.79s multi_turn:empty_turn_model_response
+multi_turn_long_context_138: success=False calls=2 validity=1.0 wall=24.89s multi_turn:empty_turn_model_response
+multi_turn_long_context_142: success=True calls=5 validity=1.0 wall=23.47s 
+multi_turn_long_context_146: success=True calls=6 validity=1.0 wall=31.0s 
+multi_turn_long_context_c03: success=False calls=7 validity=1.0 wall=44.68s multi_turn:empty_turn_model_response
+multi_turn_long_context_c04: success=False calls=8 validity=1.0 wall=51.69s multi_turn:empty_turn_model_response
+multi_turn_long_context_c06: success=False calls=7 validity=1.0 wall=40.07s multi_turn:empty_turn_model_response
+session success: 8/18
+per-turn accuracy (free-running): 59/88

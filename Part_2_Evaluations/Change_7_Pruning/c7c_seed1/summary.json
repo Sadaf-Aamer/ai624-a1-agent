@@ -1,0 +1,12 @@
+{
+  "run": "c7c_seed1",
+  "sessions_passed": 0,
+  "sessions_total": 21,
+  "turns_passed": 34,
+  "turns_total": 103,
+  "turns_reached": 103,
+  "overflows": 0,
+  "other_llm_errors": [],
+  "cap_hits": 28,
+  "passed_tasks": []
+}

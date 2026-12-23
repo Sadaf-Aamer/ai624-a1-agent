@@ -1,0 +1,20 @@
+{
+  "run": "c8d_dev_seed1234",
+  "sessions_passed": 6,
+  "sessions_total": 18,
+  "turns_passed": 57,
+  "turns_total": 88,
+  "turns_reached": 88,
+  "overflows": 0,
+  "cap_hits": 0,
+  "calls_dropped": 0,
+  "placeholder_calls": 0,
+  "passed_tasks": [
+    "100",
+    "122",
+    "126",
+    "130",
+    "142",
+    "c04"
+  ]
+}

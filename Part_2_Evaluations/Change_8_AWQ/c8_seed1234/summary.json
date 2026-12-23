@@ -1,0 +1,17 @@
+{
+  "run": "c8_seed1234",
+  "sessions_passed": 4,
+  "sessions_total": 21,
+  "turns_passed": 57,
+  "turns_total": 103,
+  "turns_reached": 103,
+  "overflows": 0,
+  "other_llm_errors": [],
+  "cap_hits": 0,
+  "passed_tasks": [
+    "101",
+    "105",
+    "107",
+    "135"
+  ]
+}

@@ -1,0 +1,24 @@
+c8 = {'system_prompt_chars': 0, 'sequential': False}
+trim_tool_output = {'on': True, 'max_items': 10, 'max_chars': 300}
+history_reasoning = drop
+18 task(s) -> results/c8d_dev_seed1234
+multi_turn_long_context_100: success=True calls=3 validity=1.0 wall=19.42s 
+multi_turn_long_context_104: success=False calls=2 validity=1.0 wall=9.18s multi_turn:execution_response_mismatch
+multi_turn_long_context_108: success=False calls=5 validity=1.0 wall=40.41s multi_turn:instance_state_mismatch
+multi_turn_long_context_114: success=False calls=6 validity=1.0 wall=27.74s multi_turn:execution_response_mismatch
+multi_turn_long_context_116: success=False calls=6 validity=1.0 wall=27.35s multi_turn:execution_response_mismatch
+multi_turn_long_context_118: success=False calls=4 validity=1.0 wall=27.39s multi_turn:instance_state_mismatch
+multi_turn_long_context_120: success=False calls=3 validity=1.0 wall=26.73s multi_turn:instance_state_mismatch
+multi_turn_long_context_122: success=True calls=4 validity=1.0 wall=18.34s 
+multi_turn_long_context_126: success=True calls=5 validity=1.0 wall=30.37s 
+multi_turn_long_context_128: success=False calls=6 validity=1.0 wall=31.79s multi_turn:instance_state_mismatch
+multi_turn_long_context_130: success=True calls=5 validity=1.0 wall=26.15s 
+multi_turn_long_context_132: success=False calls=2 validity=1.0 wall=9.79s multi_turn:empty_turn_model_response
+multi_turn_long_context_138: success=False calls=3 validity=1.0 wall=30.56s multi_turn:empty_turn_model_response
+multi_turn_long_context_142: success=True calls=5 validity=1.0 wall=24.81s 
+multi_turn_long_context_146: success=False calls=3 validity=1.0 wall=17.01s multi_turn:instance_state_mismatch
+multi_turn_long_context_c03: success=False calls=7 validity=1.0 wall=46.39s multi_turn:empty_turn_model_response
+multi_turn_long_context_c04: success=True calls=9 validity=1.0 wall=58.02s 
+multi_turn_long_context_c06: success=False calls=7 validity=1.0 wall=45.78s multi_turn:empty_turn_model_response
+session success: 6/18
+per-turn accuracy (free-running): 57/88

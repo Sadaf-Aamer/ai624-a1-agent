@@ -1,0 +1,26 @@
+trim_tool_output = {'on': True, 'max_items': 10, 'max_chars': 300}
+history_reasoning = drop
+21 task(s) -> results/c8_seed1234
+multi_turn_long_context_101: success=True calls=3 validity=1.0 wall=20.22s 
+multi_turn_long_context_103: success=False calls=4 validity=1.0 wall=31.01s multi_turn:instance_state_mismatch
+multi_turn_long_context_105: success=True calls=6 validity=1.0 wall=22.36s 
+multi_turn_long_context_107: success=True calls=6 validity=1.0 wall=33.86s 
+multi_turn_long_context_111: success=False calls=3 validity=1.0 wall=28.59s multi_turn:empty_turn_model_response
+multi_turn_long_context_113: success=False calls=4 validity=1.0 wall=11.8s multi_turn:instance_state_mismatch
+multi_turn_long_context_115: success=False calls=3 validity=1.0 wall=18.24s multi_turn:execution_response_mismatch
+multi_turn_long_context_117: success=False calls=7 validity=1.0 wall=43.95s multi_turn:instance_state_mismatch
+multi_turn_long_context_121: success=False calls=2 validity=1.0 wall=21.99s multi_turn:empty_turn_model_response
+multi_turn_long_context_123: success=False calls=5 validity=1.0 wall=19.38s multi_turn:instance_state_mismatch
+multi_turn_long_context_127: success=False calls=5 validity=1.0 wall=37.62s multi_turn:instance_state_mismatch
+multi_turn_long_context_131: success=False calls=5 validity=1.0 wall=41.22s multi_turn:empty_turn_model_response
+multi_turn_long_context_135: success=True calls=6 validity=1.0 wall=31.81s 
+multi_turn_long_context_137: success=False calls=4 validity=1.0 wall=22.64s multi_turn:empty_turn_model_response
+multi_turn_long_context_141: success=False calls=2 validity=1.0 wall=16.76s multi_turn:empty_turn_model_response
+multi_turn_long_context_143: success=False calls=7 validity=1.0 wall=42.64s multi_turn:empty_turn_model_response
+multi_turn_long_context_145: success=False calls=5 validity=1.0 wall=31.55s multi_turn:empty_turn_model_response
+multi_turn_long_context_149: success=False calls=7 validity=1.0 wall=26.82s multi_turn:instance_state_mismatch
+multi_turn_long_context_c01: success=False calls=8 validity=1.0 wall=58.43s multi_turn:empty_turn_model_response
+multi_turn_long_context_c02: success=False calls=8 validity=1.0 wall=57.5s multi_turn:empty_turn_model_response
+multi_turn_long_context_c05: success=False calls=9 validity=1.0 wall=56.76s multi_turn:instance_state_mismatch
+session success: 4/21
+per-turn accuracy (free-running): 57/103
