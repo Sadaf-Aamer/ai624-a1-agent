@@ -1,0 +1,7 @@
+model,seed,turns_passed,total_turns,sessions_passed,total_sessions,turns_reached,total_turns_available
+Q8_0,1234,50,103,3,21,80,103
+Q8_0,1,55,103,4,21,82,103
+Q8_0,2,51,103,4,21,82,103
+Q4_K_M,1234,43,103,2,21,85,103
+Q4_K_M,1,51,103,4,21,85,103
+Q4_K_M,2,46,103,3,21,85,103
