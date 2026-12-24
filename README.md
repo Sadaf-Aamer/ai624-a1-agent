@@ -29,6 +29,7 @@ Eight changes were kept (C1–C6, C8, C10). Both pruning variants (C7-B, C7-C) w
 | `host_eval_baseline/` | Host accuracy of the baseline (BF16, F16, teacher-forced) |
 | `host_eval_changes/` | Host accuracy of Changes 4–10, one folder per change, 3 seeds each |
 | `results/` | Oracle self-tests and early host runs |
+| `data/ch4c/` | Dev-split calibration and eval text (imatrix, KLD, AWQ, pruning). The KLD `.bin` files are not included because they are too large. |
 | `notes/` | Lab notebook |
 
 ## Where to find each change
