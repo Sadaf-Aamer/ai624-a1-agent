@@ -57,17 +57,47 @@ Logs and scripts used by all changes:
 - TTFC: `scripts/ttfc.sh`, `scripts/ttfc_cfg.sh`
 - Environment: `scripts/capture_env.sh`, `logs/env/`
 
-## Setup (Pi)
+## Versions
 
-1. **llama.cpp:** fork `Sadaf-Aamer/llama.cpp`, branch `a1-baseline`, commit `9a080f44b`. Build `llama-server` with CMake (Release). The configure output we used is in `logs/build_baseline_cmake.log`.
-2. **BFCL:** sparse clone of `ShishirPatil/gorilla` at `6ea57973`, folder `berkeley-function-call-leaderboard`.
-3. **Agent:**
-   ```bash
-   python3 -m venv .venv && source .venv/bin/activate
-   pip install -r requirements.txt          # nothing needed for the agent itself
-   export BFCL_ROOT=~/gorilla/berkeley-function-call-leaderboard
-   python scripts/patch_bfcl.py             # TA filler cap (required; the agent refuses to run without it)
-   ```
+| Component | Version |
+|---|---|
+| Board | Raspberry Pi 5 Model B Rev 1.1, 8 GB, official active cooler, 27 W supply, 64 GB microSD |
+| OS / kernel | Raspberry Pi OS Lite 64-bit (Debian 13 trixie), kernel `6.18.60+rpt-rpi-2712`, CPU governor `ondemand` |
+| Toolchain | gcc 14.2.0, cmake 3.31.6, Python 3.13.5, git 2.47.3 |
+| llama.cpp | fork `Sadaf-Aamer/llama.cpp`, branch `a1-baseline`, commit `9a080f44b` |
+| BFCL | `ShishirPatil/gorilla` commit `6ea57973` + TA filler patch (`scripts/patch_bfcl.py`) |
+| Model | `Qwen/Qwen3-1.7B` (Hugging Face revision `70d244cc`) |
+| Host (accuracy) | Kaggle, 2× Tesla T4, CUDA build of the same llama.cpp commit |
+
+Full environment snapshots: `logs/env/`. Each Pi run also saves its own `env.txt` (commit, server and client flags, model SHA-256).
+
+## Setup and build
+
+**1. llama.cpp on the Pi** (Release build, default CPU flags; CMake detects `-mcpu=cortex-a76+crc+crypto+dotprod`, OpenMP on; configure output in `logs/build_baseline_cmake.log`):
+```bash
+git clone https://github.com/Sadaf-Aamer/llama.cpp.git ~/llama.cpp
+cd ~/llama.cpp && git checkout a1-baseline && git checkout 9a080f44b
+cmake -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release -j 4
+```
+**On Kaggle** (accuracy runs), the same commit is built with CUDA:
+`cmake -S . -B build -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=75 -DCMAKE_BUILD_TYPE=Release -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF`
+(the notebooks do this themselves).
+
+**2. BFCL:**
+```bash
+git clone --filter=blob:none --sparse https://github.com/ShishirPatil/gorilla.git ~/gorilla
+cd ~/gorilla && git sparse-checkout set berkeley-function-call-leaderboard && git checkout 6ea57973c7a6097fd7c5915698c54c17c5b1b6c8
+```
+
+**3. Agent:**
+```bash
+git clone https://github.com/Sadaf-Aamer/ai624-a1-agent.git ~/a1-agent && cd ~/a1-agent
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt          # nothing needed for the agent itself
+export BFCL_ROOT=~/gorilla/berkeley-function-call-leaderboard
+python scripts/patch_bfcl.py             # TA filler cap (required; the agent refuses to run without it)
+```
 
 ## Quick check (no model, about 1 minute)
 
@@ -90,6 +120,23 @@ python -m agent.run_session --server http://127.0.0.1:8080 --suite all --split t
 ```
 
 Thinking is on and `--max-tokens 2048` by default. The benchmark runs had **no model-call limit**. The 20-call limit is used only in the live demo (`scripts/start_demo_web.sh`).
+
+## Reproduce the reported results
+
+Every Pi number in the report comes from one script run, and every accuracy number from one Kaggle notebook.
+
+**Pi efficiency (time, energy, memory, TTFC):** one benchmark at a time, cooled below 50 °C, logger pinned to core 0.
+```bash
+bash scripts/run_ch10.sh        # final stack: agent on t101+t111+t149, then TTFC cold and warm on t111
+```
+Results go to `logs/<run>/`: `agent_stdout.txt` (session times), `hw.csv` (power, temperature, throttling; energy = power integrated over time), `server_mem.txt` (peak memory, VmHWM), `ttfc.txt` (TTFC). The scripts for every other change are in the per-change table above (`run_baseB.sh`, `run_ch2_*.sh` … `run_ch10.sh`); TTFC uses `scripts/ttfc_cfg.sh` and the latency table `scripts/latency_table.py`.
+
+**Host accuracy (turns passed /103, 3 seeds):** open the change's notebook from `notebooks/` on Kaggle (GPU T4 ×2, Internet on, secret `GITHUB_TOKEN` with read access to this repo) and choose Run All. Each notebook pins the commits, checks the model's SHA-256, runs a pipeline self-test (39/39), and runs seeds 1234, 1 and 2. Results go to `host_eval_changes/` and `host_eval_baseline/`.
+
+**Building the models:**
+- `scripts/run_ch4_quant.sh`: quantizes the BF16 GGUF to Q8_0, Q4_K_M and Q4_0 with `llama-quantize`
+- `scripts/run_ch4c.sh`: builds the importance matrices (own dev text in `data/ch4c/` and WikiText-2, `-c 512 --chunks 64`), quantizes with them and measures KLD against F16 (`llama-perplexity`, 20 × 512 tokens)
+- `notebooks/c7_prune_recover.ipynb` (pruning + LoRA) and `notebooks/c8_awq.ipynb` (AWQ) produce F16 GGUFs with llama.cpp's `convert_hf_to_gguf.py`; these then get the same imatrix and Q4_K_M steps on the Pi
 
 ## Models
 
