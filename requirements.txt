@@ -1,0 +1,10 @@
+# The agent (agent/, tasks/, tests/, scripts/*.py except hessian_mp*.py) uses only the Python standard library.
+# BFCL is used from its source folder via BFCL_ROOT (no pip install needed).
+
+# Optional: Change 9 Hessian mixed-precision script (scripts/hessian_mp.py, hessian_mp_no3.py)
+# It also imports gguf from llama.cpp's own gguf-py folder (~/llama.cpp/gguf-py), not from pip.
+numpy
+scipy>=1.9    # scipy.optimize.milp
+
+# Kaggle notebooks install their own packages in their first cells
+# (transformers>=4.51, peft, accelerate, datasets, gdown, requests).
